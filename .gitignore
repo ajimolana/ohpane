@@ -1,0 +1,9 @@
+/target/
+/tools/bin/
+/app/runtime/
+__pycache__/
+*.lnk
+/.claude/
+# Private working notes and old experiments: kept locally, not published.
+/docs/
+/spikes/

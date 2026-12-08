@@ -1,0 +1,15 @@
+[package]
+name = "phone-cli"
+version = "0.1.0"
+edition = "2021"
+description = "ohpane command-line tool for testing the engine."
+license = "GPL-3.0-or-later"
+repository = "https://github.com/ajimolana/ohpane"
+publish = false
+
+[[bin]]
+name = "phone-cli"
+path = "src/main.rs"
+
+[dependencies]
+phone-engine = { path = "../engine" }

@@ -1,0 +1,6 @@
+[build]
+target = "x86_64-pc-windows-gnu"
+
+# raw-dylib imports on the GNU target need dlltool.exe on PATH. We use upstream's
+# pure-Rust replacement: rustc -O --edition 2021 tools/coff_dlltool.rs
+# -o %USERPROFILE%\.cargo\bin\dlltool.exe

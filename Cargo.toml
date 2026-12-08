@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = ["crates/engine", "crates/cli", "app"]
+# Upstream code, used by path from app; its own tests are not ours to run.
+exclude = ["vendor/iphone-link-video", "vendor/iphone-link-audio"]
+
+[workspace.dependencies]
+# Public idevice, pinned. Pure-Rust crypto so no C compiler is needed.
+idevice = { git = "https://github.com/jkcoxson/idevice", rev = "49e95846aede47a819177fcd51fcfbf92f1087a1", default-features = false, features = [
+  "rustcrypto",
+  "usbmuxd",
+  "core_device_proxy",
+  "tunnel_tcp_stack",
+  "rsd",
+  "display_stream",
+  "remote_pairing",
+  "notification_proxy",
+  "amfi",
+  "cryptexd",
+  "mobile_image_mounter",
+] }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "time", "sync"] }
+uuid = { version = "1", features = ["v4"] }
+plist = "1.7"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
