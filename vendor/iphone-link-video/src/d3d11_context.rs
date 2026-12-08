@@ -2055,6 +2055,11 @@ impl VramSlotEntry {
     }
 }
 
+// ohpane: 3 slots, not upstream's 6. The writer skips the shown slot and the
+// newest one, so the third is always free; each slot holds a full NV12 frame
+// (~4.5 MB at 1170x2532), so this saves ~13 MB.
+pub const VRAM_RING_CAPACITY: usize = 3;
+
 struct VramRingInner {
     slots: Vec<VramSlotEntry>,
     latest_ready: Option<usize>,
@@ -2069,8 +2074,8 @@ struct VramRingInner {
 
 impl Default for VramRingInner {
     fn default() -> Self {
-        let mut slots = Vec::with_capacity(RING_CAPACITY);
-        for _ in 0..RING_CAPACITY {
+        let mut slots = Vec::with_capacity(VRAM_RING_CAPACITY);
+        for _ in 0..VRAM_RING_CAPACITY {
             slots.push(VramSlotEntry::empty());
         }
         Self {
@@ -2087,7 +2092,7 @@ impl Default for VramRingInner {
     }
 }
 
-/// 6-Slot Zero-Copy VRAM `ID3D11Texture2D` (NV12) Ring bridging `LiveMfVideoDecoder` and `LiveVideoHwnd`.
+/// 3-Slot Zero-Copy VRAM `ID3D11Texture2D` (NV12) Ring bridging `LiveMfVideoDecoder` and `LiveVideoHwnd`.
 /// Supports atomic mid-stream dimension reallocation (`994x2160 ↔ 2160x994 ↔ 1216x2656`) with zero lock contention during GPU blits.
 #[derive(Clone)]
 pub struct D3d11Nv12VramRing {
@@ -2107,7 +2112,7 @@ impl D3d11Nv12VramRing {
         }
     }
 
-    /// Acquires a free VRAM NV12 slot (`RING_CAPACITY = 6`), reallocating its `ID3D11Texture2D`
+    /// Acquires a free VRAM NV12 slot (one of `VRAM_RING_CAPACITY`), reallocating its `ID3D11Texture2D`
     /// atomically whenever `(coded_w, coded_h)` changes. GPU copy runs AFTER this returns (lock-free!).
     pub fn acquire_write_slot(
         &self,
@@ -2120,15 +2125,15 @@ impl D3d11Nv12VramRing {
 
         let (slot_idx, needs_alloc) = {
             let mut g = self.inner.0.lock().unwrap_or_else(|e| e.into_inner());
-            let mut chosen = g.write_cursor % RING_CAPACITY;
-            for step in 0..RING_CAPACITY {
-                let cand = (g.write_cursor + step) % RING_CAPACITY;
+            let mut chosen = g.write_cursor % VRAM_RING_CAPACITY;
+            for step in 0..VRAM_RING_CAPACITY {
+                let cand = (g.write_cursor + step) % VRAM_RING_CAPACITY;
                 if g.showing != Some(cand) && g.latest_ready != Some(cand) {
                     chosen = cand;
                     break;
                 }
             }
-            g.write_cursor = (chosen + 1) % RING_CAPACITY;
+            g.write_cursor = (chosen + 1) % VRAM_RING_CAPACITY;
             let entry = &g.slots[chosen];
             let need = entry.texture.is_none() || entry.coded_width != w || entry.coded_height != h;
             if !need {
@@ -2452,7 +2457,7 @@ mod tests {
                 let (slot_idx, tex) = ring
                     .acquire_write_slot(&gpu, w, h)
                     .expect("acquire VRAM NV12 slot");
-                assert!(slot_idx < RING_CAPACITY);
+                assert!(slot_idx < VRAM_RING_CAPACITY);
                 let desc = LiveD3d11Gpu::get_texture2d_desc(&tex);
                 assert_eq!(desc.format, DXGI_FORMAT_NV12);
                 assert_eq!(desc.width, (w + 1) & !1);
