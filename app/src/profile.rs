@@ -38,9 +38,11 @@ const PROFILES: &[(&[&str], f32, Cutout)] = &[
     (&["iPhone17,2", "iPhone18,2"], 440.0, ISLAND_16),
 ];
 
-/// Cut-out rectangle inside the picture, in the picture's own units:
-/// (x, y, w, h, radius) for a picture `pic_w` wide.
-pub fn cutout_rect(product_type: &str, pic_w: f32) -> Option<(Cutout, (f32, f32, f32, f32, f32))> {
+/// (x, y, w, h, radius) in the picture's own units.
+pub type CutoutRect = (f32, f32, f32, f32, f32);
+
+/// Cut-out rectangle inside the picture, for a picture `pic_w` wide.
+pub fn cutout_rect(product_type: &str, pic_w: f32) -> Option<(Cutout, CutoutRect)> {
     let (_, points_w, cut) = PROFILES.iter().find(|(types, ..)| types.contains(&product_type))?;
     let k = pic_w / points_w;
     let (w, h, gap) = ((cut.w_pt * k).round(), (cut.h_pt * k).round(), (cut.top_pt * k).round());

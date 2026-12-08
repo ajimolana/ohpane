@@ -293,8 +293,8 @@ impl App {
         });
         if drawn {
             self.bgra.resize((w * h * 4) as usize, 0);
-            for (d, p) in self.bgra.chunks_exact_mut(4).zip(self.ui_buf.iter()) {
-                d.copy_from_slice(&[p.blue, p.green, p.red, p.alpha]);
+            for (d, p) in self.bgra.as_chunks_mut::<4>().0.iter_mut().zip(self.ui_buf.iter()) {
+                *d = [p.blue, p.green, p.red, p.alpha];
             }
             if let Err(e) = self.gfx.upload_ui(w, h, &self.bgra, commit) {
                 eprintln!("ui upload: {e:?}");
@@ -813,7 +813,7 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
                 }
                 // Only the top of the window brings the capsule back, so it
                 // stays out of the way while the iPhone is being used.
-                if (phys(lp).1 as f32) < a.lay.pic.1 + CAPSULE_REVEAL_BAND * a.lay.scale {
+                if phys(lp).1 < a.lay.pic.1 + CAPSULE_REVEAL_BAND * a.lay.scale {
                     a.last_inside = Instant::now();
                     a.set_capsule(true);
                 }

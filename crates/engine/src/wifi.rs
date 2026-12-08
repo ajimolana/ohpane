@@ -292,7 +292,7 @@ impl Records {
     fn resolve(&self, inst: &str) -> Option<Found> {
         let (_, port, target) = self.srv.iter().find(|(n, _, _)| n.eq_ignore_ascii_case(inst))?;
         let addrs: Vec<IpAddr> = self.addr.iter().filter(|(h, _)| h.eq_ignore_ascii_case(target)).map(|(_, a)| *a).collect();
-        (!addrs.is_empty()).then(|| Found { port: *port, addrs })
+        (!addrs.is_empty()).then_some(Found { port: *port, addrs })
     }
 }
 

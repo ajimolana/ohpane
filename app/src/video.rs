@@ -83,6 +83,8 @@ fn post(hwnd: HWND, msg: u32) {
     }
 }
 
+// The thread's whole state, handed over once at spawn; a struct would only rename it.
+#[allow(clippy::too_many_arguments)]
 fn run(
     engine: Engine,
     gpu: Arc<LiveD3d11Gpu>,
