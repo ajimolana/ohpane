@@ -7,6 +7,10 @@
 <p align="center">Mirror and control your iPhone from Windows.</p>
 
 <p align="center">
+  <a href="https://github.com/ajimolana/ohpane/releases/latest"><img src="https://img.shields.io/badge/Download_for_Windows-48484a?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc+PHBhdGggZmlsbD0nd2hpdGUnIGQ9J00wIDBoMTEuMnYxMS4ySDB6TTEyLjggMEgyNHYxMS4ySDEyLjh6TTAgMTIuOGgxMS4yVjI0SDB6TTEyLjggMTIuOEgyNFYyNEgxMi44eicvPjwvc3ZnPg==" height="36" alt="Download for Windows"></a>
+</p>
+
+<p align="center">
   <img src=".github/screenshot.jpg" width="100%" alt="ohpane on a Windows 11 desktop, showing an iPhone's Home Screen in a phone-shaped window">
 </p>
 
