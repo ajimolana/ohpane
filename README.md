@@ -4,7 +4,7 @@
 
 <h1 align="center">ohpane</h1>
 
-<p align="center">Mirror and control your iPhone from Windows.</p>
+<p align="center">Mirror and control your iPhone from a Windows PC, over USB or Wi-Fi. Free and open source.</p>
 
 <p align="center">
   <a href="https://github.com/ajimolana/ohpane/releases/latest"><img src="https://img.shields.io/badge/Download_for_Windows-48484a?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc+PHBhdGggZmlsbD0nd2hpdGUnIGQ9J00wIDBoMTEuMnYxMS4ySDB6TTEyLjggMEgyNHYxMS4ySDEyLjh6TTAgMTIuOGgxMS4yVjI0SDB6TTEyLjggMTIuOEgyNFYyNEgxMi44eicvPjwvc3ZnPg==" height="36" alt="Download for Windows"></a>
@@ -124,6 +124,10 @@ PC sound needs `zlaac.dll`, ohpane's AAC decoder. Its source is in `tools/zlaac/
 - [FFmpeg](https://ffmpeg.org) (LGPL-2.1-or-later), used by the AAC audio decoder.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for all components and their licenses.
+
+## Author
+
+Made by [Maulana Raji Shofil Fuadi](https://maulworks.vercel.app).
 
 ## License
 
